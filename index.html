@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BIOPI Therapeutics – Dispositif bio-artificiel pour le diabète de type 1</title>
+    <title>BIOPI Therapeutics – Réinventer le traitement du diabète de type 1</title>
 
-    <meta name="description" content="BIOPI Therapeutics développe un dispositif bio-artificiel implantable pour le traitement du diabète de type 1, sans immunosuppression. Projet DeepTech issu de la recherche académique française.">
+    <meta name="description" content="BIOPI Therapeutics développe un dispositif bio-artificiel implantable pour restaurer une sécrétion d’insuline physiologique sans immunosuppression. DeepTech issue de la recherche académique française.">
 
     <style>
         :root {
-            --primary: #00424d;
-            --accent:  #00b7a5;
+            --primary: #00363f;
+            --accent: #00c2ad;
+            --accent-light: rgba(0, 194, 173, 0.12);
             --text-main: #1f2933;
             --text-muted: #4b5563;
             --card-bg: #ffffff;
@@ -24,23 +25,44 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-            line-height: 1.6;
+            line-height: 1.65;
             color: var(--text-main);
-            background: radial-gradient(circle at top left, #e2f7f5 0%, #f9fbfc 40%, #ffffff 100%);
+            background: linear-gradient(135deg, #e6faf7 0%, #f9fbfc 40%, #ffffff 100%);
         }
 
         header {
-            padding: 70px 20px 40px;
+            padding: 90px 20px 60px;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle animated gradient glow */
+        header::before {
+            content: "";
+            position: absolute;
+            top: -200px;
+            left: -200px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0,194,173,0.25), transparent 70%);
+            animation: float 12s infinite alternate ease-in-out;
+        }
+
+        @keyframes float {
+            from { transform: translate(0,0); }
+            to { transform: translate(80px,60px); }
         }
 
         .hero {
             max-width: 960px;
             margin: 0 auto;
+            position: relative;
+            z-index: 2;
         }
 
         .logo {
-            max-width: 300px;
+            max-width: 260px;
             margin: 0 auto 25px;
         }
 
@@ -48,48 +70,48 @@
             width: 100%;
             height: auto;
             display: block;
-            margin: 0 auto;
         }
 
         .hero-title {
-            font-size: 1.9rem;
-            font-weight: 600;
+            font-size: 2.2rem;
+            font-weight: 700;
             color: var(--primary);
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .hero-subtitle {
-            max-width: 720px;
-            margin: 0 auto 18px;
-            font-size: 1.05rem;
+            max-width: 760px;
+            margin: 0 auto 22px;
+            font-size: 1.15rem;
             color: var(--text-muted);
         }
 
         .hero-tag {
             display: inline-block;
-            padding: 6px 16px;
+            padding: 8px 20px;
             border-radius: 999px;
-            background-color: rgba(0, 183, 165, 0.12);
+            background-color: var(--accent-light);
             color: var(--accent);
             font-size: 0.85rem;
             letter-spacing: 0.06em;
             text-transform: uppercase;
+            font-weight: 600;
         }
 
         main {
-            max-width: 1000px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 0 20px 60px;
+            padding: 0 20px 80px;
         }
 
         .grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 22px;
-            margin-top: 40px;
+            gap: 26px;
+            margin-top: 50px;
         }
 
-        @media (min-width: 860px) {
+        @media (min-width: 880px) {
             .grid {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -97,45 +119,51 @@
 
         .card {
             background-color: var(--card-bg);
-            border-radius: 14px;
-            padding: 24px;
-            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
             border: 1px solid rgba(148, 163, 184, 0.18);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.10);
         }
 
         .card h2 {
-            font-size: 1.25rem;
-            margin-bottom: 10px;
+            font-size: 1.35rem;
+            margin-bottom: 12px;
             color: var(--primary);
         }
 
         .card p {
-            font-size: 0.98rem;
+            font-size: 1rem;
             color: var(--text-muted);
         }
 
         .section-full {
-            margin-top: 50px;
+            margin-top: 60px;
         }
 
         .section-full h2 {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
+            font-size: 1.45rem;
+            margin-bottom: 12px;
             color: var(--primary);
         }
 
         .section-full p {
-            font-size: 0.98rem;
+            font-size: 1rem;
             color: var(--text-muted);
-            max-width: 780px;
+            max-width: 820px;
         }
 
         .contact-block {
-            margin-top: 20px;
-            padding: 18px;
-            border-radius: 14px;
-            background-color: rgba(0, 183, 165, 0.08);
-            border: 1px solid rgba(0, 183, 165, 0.25);
+            margin-top: 24px;
+            padding: 20px;
+            border-radius: 16px;
+            background-color: var(--accent-light);
+            border: 1px solid rgba(0, 194, 173, 0.25);
         }
 
         .contact-block a {
@@ -148,7 +176,7 @@
             background-color: #0b1f27;
             color: #d1d5db;
             text-align: center;
-            padding: 18px 20px;
+            padding: 22px 20px;
             font-size: 0.85rem;
         }
 
@@ -166,15 +194,13 @@
             <img src="https://i.imgur.com/YOMFltz.png" alt="Logo BIOPI Therapeutics">
         </div>
         <h1 class="hero-title">
-            Dispositif bio-artificiel implantable pour le diabète de type 1
+            Réinventer le traitement du diabète de type 1
         </h1>
         <p class="hero-subtitle">
-            BIOPI Therapeutics développe une solution implantable visant à restaurer une sécrétion
-            d’insuline physiologique, sans recours à l’immunosuppression chronique, pour les patients
-            atteints de diabète de type 1.
+            BIOPI Therapeutics développe un dispositif bio‑artificiel implantable conçu pour restaurer une sécrétion d’insuline physiologique, sans immunosuppression chronique. Une innovation de rupture issue de la recherche académique française.
         </p>
         <div class="hero-tag">
-            Projet DeepTech issu de la recherche académique française
+            DeepTech • Biomatériaux • Thérapie cellulaire
         </div>
     </div>
 </header>
@@ -184,51 +210,39 @@
         <section class="card">
             <h2>Un besoin clinique majeur</h2>
             <p>
-                Le diabète de type 1 est une maladie chronique sévère caractérisée par la destruction
-                des cellules bêta du pancréas. Malgré les avancées technologiques, de nombreux patients
-                restent exposés à une instabilité glycémique et à des complications à long terme.
+                Le diabète de type 1 reste une maladie chronique sévère. Malgré les technologies actuelles, de nombreux patients vivent avec une instabilité glycémique persistante et un risque élevé de complications à long terme.
             </p>
         </section>
 
         <section class="card">
-            <h2>Une approche bio-artificielle</h2>
+            <h2>Une approche bio‑artificielle</h2>
             <p>
-                Le dispositif BIOPI encapsule des cellules sécrétrices d’insuline dans une matrice
-                biocompatible conçue pour permettre les échanges essentiels tout en protégeant les
-                cellules du système immunitaire.
+                Le dispositif BIOPI encapsule des cellules sécrétrices d’insuline dans une matrice biocompatible permettant les échanges vitaux tout en protégeant les cellules du système immunitaire.
             </p>
         </section>
 
         <section class="card">
-            <h2>Origine académique et innovation</h2>
+            <h2>Une innovation issue de la recherche</h2>
             <p>
-                La technologie BIOPI est issue de travaux de recherche collaboratifs menés au sein de
-                laboratoires académiques grenoblois, en lien étroit avec des équipes cliniques et des
-                experts en biomatériaux et dispositifs médicaux.
+                Développée au sein de laboratoires grenoblois, la technologie BIOPI combine expertise en biomatériaux, thérapie cellulaire et dispositifs médicaux implantables.
             </p>
         </section>
 
         <section class="card">
-            <h2>Développement pré-clinique</h2>
+            <h2>Développement pré‑clinique</h2>
             <p>
-                Les développements actuels portent sur la validation pré-clinique du dispositif,
-                l’optimisation des matrices et la préparation du cadre réglementaire en vue d’une
-                future évaluation clinique chez l’humain.
+                Les travaux actuels portent sur la validation pré‑clinique, l’optimisation des matrices et la préparation réglementaire en vue d’une future évaluation clinique.
             </p>
         </section>
     </div>
 
     <section class="section-full">
-        <h2>Cadre réglementaire et conformité</h2>
-        <p>
-            BIOPI Therapeutics inscrit ses développements dans le respect du cadre européen applicable
-            aux dispositifs médicaux implantables, en intégrant dès les premières phases les exigences
-            de sécurité, de performance et d’éthique.
+      
         </p>
 
         <div class="contact-block">
             <p>
-                <strong>Contact institutionnel &amp; partenariats</strong><br>
+                <strong>Contact institutionnel & partenariats</strong><br>
                 <a href="mailto:contact@bio-pi.com">contact@bio-pi.com</a>
             </p>
         </div>
@@ -236,7 +250,7 @@
 </main>
 
 <footer>
-    © <span>BIOPI Therapeutics</span> – Projet DeepTech en développement – Europe
+    © <span>BIOPI Therapeutics</span> – DeepTech en développement – Europe
 </footer>
 
 </body>
